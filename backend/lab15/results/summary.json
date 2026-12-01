@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-24T10:37:28.369475+00:00",
+  "generated_at": "2026-12-01T12:37:58.930184+00:00",
   "reports": [
     {
       "lab": 1,
@@ -100,8 +100,8 @@
     "missing_branches": 0
   },
   "browser": {
-    "startTime": "2026-11-24T10:33:44.573Z",
-    "duration": 6894.343000000001,
+    "startTime": "2026-12-01T12:36:55.598Z",
+    "duration": 10132.271999999999,
     "expected": 13,
     "skipped": 0,
     "unexpected": 0,
@@ -209,7 +209,7 @@
     ]
   },
   "regression_stability": {
-    "recorded_at": "2026-11-24T10:33:28.035976+00:00",
+    "recorded_at": "2026-12-01T12:37:53.411400+00:00",
     "runs": [
       {
         "run": 1,

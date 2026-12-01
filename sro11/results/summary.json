@@ -1,0 +1,102 @@
+{
+  "recorded_at": "2026-11-25T05:27:28.795486+00:00",
+  "target": "local reverse proxy and synthetic upstream on 127.0.0.1",
+  "duration_per_profile_seconds": 6,
+  "workload": "read-only /proxy/api/items and /proxy/api/inspect; 20\u201350 ms client wait; synthetic upstream adds 10 ms",
+  "acceptance": {
+    "target_users": 50,
+    "p95_ms_max": 300,
+    "error_rate_percent_max": 1
+  },
+  "profiles": [
+    {
+      "variant": "before",
+      "users": 10,
+      "requests": 164,
+      "failures": 0,
+      "error_rate_percent": 0.0,
+      "average_ms": 256.5,
+      "p95_ms": 480.0,
+      "throughput_rps": 32.96,
+      "runner_exit_code": 0
+    },
+    {
+      "variant": "before",
+      "users": 50,
+      "requests": 163,
+      "failures": 0,
+      "error_rate_percent": 0.0,
+      "average_ms": 568.59,
+      "p95_ms": 1100.0,
+      "throughput_rps": 32.71,
+      "runner_exit_code": 0
+    },
+    {
+      "variant": "before",
+      "users": 100,
+      "requests": 144,
+      "failures": 0,
+      "error_rate_percent": 0.0,
+      "average_ms": 549.84,
+      "p95_ms": 2000.0,
+      "throughput_rps": 28.81,
+      "runner_exit_code": 0
+    },
+    {
+      "variant": "before",
+      "users": 200,
+      "requests": 100,
+      "failures": 0,
+      "error_rate_percent": 0.0,
+      "average_ms": 675.13,
+      "p95_ms": 3500.0,
+      "throughput_rps": 20.09,
+      "runner_exit_code": 0
+    },
+    {
+      "variant": "after",
+      "users": 10,
+      "requests": 930,
+      "failures": 0,
+      "error_rate_percent": 0.0,
+      "average_ms": 17.75,
+      "p95_ms": 25.0,
+      "throughput_rps": 185.78,
+      "runner_exit_code": 0
+    },
+    {
+      "variant": "after",
+      "users": 50,
+      "requests": 1058,
+      "failures": 0,
+      "error_rate_percent": 0.0,
+      "average_ms": 196.62,
+      "p95_ms": 440.0,
+      "throughput_rps": 211.62,
+      "runner_exit_code": 0
+    },
+    {
+      "variant": "after",
+      "users": 100,
+      "requests": 1436,
+      "failures": 0,
+      "error_rate_percent": 0.0,
+      "average_ms": 294.88,
+      "p95_ms": 700.0,
+      "throughput_rps": 287.43,
+      "runner_exit_code": 0
+    },
+    {
+      "variant": "after",
+      "users": 200,
+      "requests": 1072,
+      "failures": 0,
+      "error_rate_percent": 0.0,
+      "average_ms": 755.29,
+      "p95_ms": 1900.0,
+      "throughput_rps": 214.36,
+      "runner_exit_code": 0
+    }
+  ],
+  "target_profile_result": "FAIL"
+}

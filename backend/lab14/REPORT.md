@@ -99,3 +99,99 @@ Pipeline source, local successful quality run және intentional failed/fixed 
 ## Порталдағы код және нәтижелер
 
 Зертхана порталындағы LAB 14 есебінде before/after pricing коды, regression test script, GitHub Actions workflow және dependency файлы ашылады. Before/after pytest журналы, JUnit XML, comparison JSON және pipeline log да көрсетіледі. Демонстрацияны `npm run lab14` командасымен қайта орындауға болады; before-дағы exit code 1 күтілетін failed gate, after-дағы exit code 0 — түзетілген тесттер өткенін білдіреді.
+
+## Тесттер мен CI/CD кезеңдерін іске қосу командалары
+
+Әр кезең мен тестті жергілікті ортада бөлек немесе толық pipeline түрінде іске қосу командалары:
+
+| Кезең / Тест | Іске қосу командасы | Күтілетін нәтиже |
+| --- | --- | --- |
+| Тәуелділіктерді орнату (Python + Node) | `python -m pip install -r requirements-dev.txt && npm ci` | Барлық тест және анализ құралдары орнатылады (`exit 0`) |
+| Build Stage | `npm run build` | `dist/` және `dist/labs.json` жиналады (`exit 0`) |
+| Unit Test (Lab 6) | `npm run lab6` немесе `.venv/bin/python -m pytest -q backend/lab6` | Unit тесттер сәтті өтеді (`exit 0`) |
+| Барлық Python тесттері | `npm test` немесе `.venv/bin/python -m pytest -q` | Барлық suite-тер өтеді (`exit 0`) |
+| Static Analysis Stage (Ruff) | `.venv/bin/python -m ruff check --config pyproject.toml backend/qa_shop backend/app backend/lab3 backend/lab4 backend/lab5 backend/lab6 backend/lab7/capture_debug.py backend/lab10 backend/lab11 backend/lab12 backend/lab13 scripts conftest.py` | 0 ескерту/қате (`exit 0`) |
+| Static Analysis (Pylint + Ruff + Radon, Lab 8) | `npm run lab8` | Lab 8 сапа қақпасы `PASS` (`exit 0`) |
+| Test Stage + Coverage Quality Gate (≥ 85%) | `.venv/bin/python -m pytest -q --cov=qa_shop --cov-branch --cov-fail-under=85 --cov-report=term-missing --junitxml=backend/lab15/results/pytest.xml` | Тесттер өтеді, coverage ≥ 85%, JUnit XML сақталады (`exit 0`) |
+| Әдейі тест қатесі (Failed Pipeline — `before`) | `QA_VARIANT=before .venv/bin/python -m pytest -q backend/lab13/tests --junitxml=backend/lab14/results/before.xml` | 5 тест құлайды (`exit 1` — күтілетін failed gate) |
+| Түзетілгеннен кейінгі қайта іске қосу (`after`) | `QA_VARIANT=after .venv/bin/python -m pytest -q backend/lab13/tests --junitxml=backend/lab14/results/after.xml` | 10 тест өтеді (`exit 0`) |
+| Failed → Fixed демонстрациясы (Lab 14) | `npm run lab14` | `before.xml` (`exit 1`), `after.xml` (`exit 0`), `comparison.json` жазылады |
+| Browser Regression (Playwright UI) | `npm run lab10` | Барлық UI тесттер өтеді (`exit 0`) |
+| Толық жергілікті CI/CD Pipeline | `npm run check` | Build, Analysis, Tests, Coverage ≥ 85%, Demo және Lab 8 толық орындалады (`exit 0`) |
+
+## Қорытынды
+
+Зертханалық жұмыс барысында ExampleQA жобасы үшін `Git → Build → Test → Analysis → Quality Gate → Deploy` логикасына сәйкес CI/CD pipeline іске асырылды және тексерілді:
+
+```text
+Git (push / PR) → Build (npm run build) → Test (pytest + coverage ≥ 85% + Playwright) → Analysis (Ruff / Pylint / Radon) → Quality Gate (барлық кезеңдер PASS) → Deploy (GitHub Pages + Test Artifacts)
+```
+
+- **Git:** код пен тесттер Git репозиторийінде сақталады; `push`, `pull_request` немесе `workflow_dispatch` оқиғасы pipeline-ды іске қосады.
+- **Build:** `npm run build` портал мен 15 зертхананың `labs.json` деректерін құрастырады.
+- **Test:** `pytest` (unit, API, regression) және Playwright browser тесттері орындалып, JUnit XML мен coverage (≥ 85%) есебі генерацияланады; `QA_VARIANT=before` арқылы сәтсіз pipeline (`exit 1`) пен түзетілгеннен кейінгі сәтті pipeline (`exit 0`) дәлелденді.
+- **Analysis:** Ruff, Pylint және Radon арқылы статикалық талдау және код сапасы тексеріледі.
+- **Quality Gate:** Build, Analysis, Test, Coverage ≥ 85% және Browser тексерулерінің барлығы сәтті өткенде ғана сапа қақпасы ашылады.
+- **Deploy:** Quality Gate өткен соң тест артефактілері сақталып (`actions/upload-artifact@v4`, 14 күн), `pages.yml` арқылы статикалық портал жарияланады.
+
+## Бақылау сұрақтары
+
+1. **CI дегеніміз не?**
+   Continuous Integration (Үздіксіз интеграция) — әзірлеушілердің код өзгерістерін ортақ репозиторийге жиі біріктіріп, әр өзгеріс кезінде автоматты түрде құрастыру (build) және тестілеуді іске қосатын тәжірибе.
+
+2. **CD дегеніміз не?**
+   Continuous Delivery / Continuous Deployment (Үздіксіз жеткізу / орналастыру) — барлық автоматты тексерулерден өткен кодты релизге дайындау (Delivery) немесе өндірістік ортаға автоматты түрде орналастыру (Deployment) процесі.
+
+3. **CI/CD не үшін қажет?**
+   Қателерді ерте анықтау, қолмен орындалатын қателіктерді азайту, релиз жылдамдығын арттыру және өнімнің тұрақты сапасын қамтамасыз ету үшін қажет.
+
+4. **Continuous Testing дегеніміз не?**
+   Continuous Testing — бағдарламалық жасақтаманы жеткізу конвейерінің әр кезеңінде автоматтандырылған тесттерді үздіксіз орындап, бизнес-тәуекелдер мен сапа туралы жедел кері байланыс алу тәсілі.
+
+5. **Pipeline дегеніміз не?**
+   Pipeline — бастапқы кодты жинау, тестілеу, талдау және орналастыруға дейінгі автоматтандырылған кезеңдердің реттелген тізбегі.
+
+6. **Stage дегеніміз не?**
+   Stage — pipeline ішіндегі белгілі бір мақсатқа арналған логикалық кезең (мысалы: Build, Test, Static Analysis, Deploy).
+
+7. **GitHub Actions дегеніміз не?**
+   GitHub Actions — GitHub репозиторийлеріне кіріктірілген CI/CD платформасы; YAML workflow файлдары арқылы оқиғаларға (push, pull_request және т.б.) жауап ретінде автоматты тапсырмаларды орындайды.
+
+8. **GitLab CI дегеніміз не?**
+   GitLab CI/CD — GitLab платформасына кіріктірілген автоматтандыру жүйесі; жобаның түбіріндегі `.gitlab-ci.yml` файлы арқылы pipeline кезеңдерін басқарады.
+
+9. **Workflow дегеніміз не?**
+   Workflow — GitHub Actions-тағы автоматтандырылған процесс сипаттамасы (`.github/workflows/*.yml`), онда триггерлер (on), жұмыстар (jobs) және қадамдар (steps) анықталады.
+
+10. **Build Stage не үшін қажет?**
+    Кодтың дұрыс компиляцияланатынын, тәуелділіктердің орнатылатынын және орындалатын/жарияланатын пакеттің (мысалы, `dist/`) қатесіз жиналатынын тексеру үшін қажет.
+
+11. **Test Stage не үшін қажет?**
+    Жүйенің функционалдық және регрессиялық талаптарға сәйкестігін автоматты тесттер (unit, API, UI) арқылы тексеріп, ақауларды релизге жібермеу үшін қажет.
+
+12. **Quality Gate дегеніміз не?**
+    Quality Gate — кодтың келесі кезеңге немесе релизге өтуіне қойылатын автоматты сапа критерийлерінің жиынтығы (мысалы: барлық тесттер өтуі, статикалық талдау қатесіз болуы, coverage ≥ 85%).
+
+13. **Artifact дегеніміз не?**
+    Artifact — pipeline орындалу нәтижесінде құрылған және кейін қарау немесе орналастыру үшін сақталатын файлдар (JUnit XML есептері, coverage есептері, скриншоттар, құрастырылған `dist/` пакеті).
+
+14. **CI кезінде Unit Test неге орындалады?**
+    Unit тесттер өте жылдам орындалады, жеке функциялар мен модульдердегі логикалық қателерді бірден анықтайды және күрделі интеграциялық кезеңдерге дейін жедел кері байланыс береді.
+
+15. **Pipeline Failure дегеніміз не?**
+    Pipeline Failure — конвейердегі кез келген қадамның нөлден өзгеше қайтару кодымен (exit code ≠ 0) аяқталуы (құрастыру қатесі, сәтсіз тест, линтер немесе coverage шегінен өтпеуі), соның салдарынан келесі кезеңдер мен деплой тоқтатылады.
+
+16. **Continuous Integration артықшылығы қандай?**
+    Интеграциялық қайшылықтарды азайтады, ақауларды ерте табады, код сапасын тұрақты деңгейде ұстайды, командалық жұмысты жеделдетеді және релиз тәуекелін төмендетеді.
+
+17. **Automated Testing CI/CD-ге қалай енгізіледі?**
+    Тест командалары (`pytest`, `playwright`, т.б.) workflow файлындағы Test Stage қадамдарына қосылады, нәтижелер JUnit/HTML артефакт ретінде сақталады, ал тест құлаған жағдайда exit code ≠ 0 арқылы pipeline тоқтатылады.
+
+18. **Static Analysis pipeline-да не үшін орындалады?**
+    Кодты іске қоспай-ақ синтаксистік қателерді, стиль бұзушылықтарын, қауіпсіздік осалдықтарын және артық күрделілікті ерте анықтау үшін орындалады (Ruff, Pylint, Radon).
+
+19. **Test Coverage Quality Gate ретінде қолданылуы мүмкін бе?**
+    Иә, қолданылады. Мысалы, `--cov-fail-under=85` параметрі арқылы кодтың қамтылуы белгіленген шектен (85%) төмен болса, pipeline автоматты түрде сәтсіз аяқталып, Quality Gate-тен өтпейді.
+
+20. **Continuous Testing пен дәстүрлі Testing айырмашылығы қандай?**
+    Дәстүрлі тестілеу әдетте әзірлеу аяқталғаннан кейін кеш кезеңде және көбіне қолмен жүргізіледі, ал Continuous Testing әрбір commit/PR кезінде CI/CD ішінде автоматты түрде үздіксіз орындалып, қателерді бірден анықтайды.

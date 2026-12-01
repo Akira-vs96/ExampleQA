@@ -1,0 +1,51 @@
+services:
+  upstream:
+    build:
+      context: ..
+      dockerfile: sro_proxy/Dockerfile
+    command: ["uvicorn", "sro_proxy.upstream:app", "--host", "0.0.0.0", "--port", "8091", "--no-proxy-headers"]
+    expose: ["8091"]
+
+  proxy-before:
+    build:
+      context: ..
+      dockerfile: sro_proxy/Dockerfile
+    environment:
+      SRO_PROXY_VARIANT: before
+      SRO_UPSTREAM_URL: http://upstream:8091
+    command: ["uvicorn", "sro_proxy.app:app", "--host", "0.0.0.0", "--port", "8080", "--no-proxy-headers"]
+    depends_on: [upstream]
+    ports:
+      - "127.0.0.1:8081:8080"
+
+  proxy-after:
+    build:
+      context: ..
+      dockerfile: sro_proxy/Dockerfile
+    environment:
+      SRO_PROXY_VARIANT: after
+      SRO_UPSTREAM_URL: http://upstream:8091
+    command: ["uvicorn", "sro_proxy.app:app", "--host", "0.0.0.0", "--port", "8080", "--no-proxy-headers"]
+    depends_on: [upstream]
+    ports:
+      - "127.0.0.1:8080:8080"
+
+  zap:
+    image: ghcr.io/zaproxy/zaproxy:stable
+    profiles: [scan]
+    depends_on: [proxy-after]
+    command: ["zap-baseline.py", "-t", "http://proxy-after:8080", "-J", "zap-after.json", "-I"]
+    volumes:
+      - ./results:/zap/wrk:rw
+
+  zap-ui:
+    image: ghcr.io/zaproxy/zaproxy:stable
+    profiles: [gui]
+    depends_on: [proxy-after]
+    # Start Xvfb directly; xvfb-run can hang waiting for its startup signal in Docker.
+    command: ["/bin/sh", "-c", "Xvfb :99 -screen 0 1280x1024x24 -nolisten tcp >/tmp/xvfb.log 2>&1 & sleep 1; DISPLAY=:99 exec zap-webswing.sh run"]
+    ports:
+      - "127.0.0.1:8092:8080"
+      - "127.0.0.1:8093:8090"
+    volumes:
+      - ./results:/zap/wrk:rw

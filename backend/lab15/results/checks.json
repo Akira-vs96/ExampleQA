@@ -1,6 +1,6 @@
 {
-  "started_at": "2026-11-24T10:32:42.778692+00:00",
-  "full": true,
+  "started_at": "2026-12-01T12:37:10.261431+00:00",
+  "full": false,
   "stages": [
     {
       "name": "build",
@@ -9,7 +9,7 @@
         "scripts/build.mjs"
       ],
       "exit_code": 0,
-      "duration_seconds": 0.32665
+      "duration_seconds": 0.355068
     },
     {
       "name": "analysis",
@@ -35,7 +35,7 @@
         "conftest.py"
       ],
       "exit_code": 0,
-      "duration_seconds": 0.063595
+      "duration_seconds": 0.077073
     },
     {
       "name": "tests",
@@ -53,7 +53,7 @@
         "--junitxml=/home/akira/IdeaProjects/ExampleQA/backend/lab15/results/pytest.xml"
       ],
       "exit_code": 0,
-      "duration_seconds": 40.237971
+      "duration_seconds": 37.472113
     },
     {
       "name": "cases",
@@ -62,7 +62,7 @@
         "backend/lab5/run_cases.py"
       ],
       "exit_code": 0,
-      "duration_seconds": 0.029821
+      "duration_seconds": 0.033439
     },
     {
       "name": "debugger",
@@ -71,7 +71,7 @@
         "backend/lab7/capture_debug.py"
       ],
       "exit_code": 0,
-      "duration_seconds": 0.046733
+      "duration_seconds": 0.05364
     },
     {
       "name": "before-after",
@@ -80,7 +80,7 @@
         "scripts/demonstrate.py"
       ],
       "exit_code": 0,
-      "duration_seconds": 3.037697
+      "duration_seconds": 3.451798
     },
     {
       "name": "pipeline-demo",
@@ -90,7 +90,7 @@
         "--pipeline"
       ],
       "exit_code": 0,
-      "duration_seconds": 1.49262
+      "duration_seconds": 1.679999
     },
     {
       "name": "stability",
@@ -99,7 +99,7 @@
         "scripts/repeat_regression.py"
       ],
       "exit_code": 0,
-      "duration_seconds": 2.192901
+      "duration_seconds": 2.55366
     },
     {
       "name": "security-demo",
@@ -108,7 +108,7 @@
         "backend/lab12/demonstrate_security.py"
       ],
       "exit_code": 0,
-      "duration_seconds": 0.07609
+      "duration_seconds": 0.085175
     },
     {
       "name": "lab8",
@@ -117,36 +117,9 @@
         "backend/lab8/run_analysis.sh"
       ],
       "exit_code": 0,
-      "duration_seconds": 2.735789
-    },
-    {
-      "name": "browser",
-      "command": [
-        "node",
-        "scripts/demo_ui.mjs"
-      ],
-      "exit_code": 0,
-      "duration_seconds": 18.517593
-    },
-    {
-      "name": "load",
-      "command": [
-        "/home/akira/IdeaProjects/ExampleQA/.venv/bin/python",
-        "backend/lab11/run_load.py"
-      ],
-      "exit_code": 0,
-      "duration_seconds": 52.660798
-    },
-    {
-      "name": "zap",
-      "command": [
-        "/home/akira/IdeaProjects/ExampleQA/.venv/bin/python",
-        "backend/lab12/run_zap.py"
-      ],
-      "exit_code": 0,
-      "duration_seconds": 21.274888
+      "duration_seconds": 2.871742
     }
   ],
-  "completed_at": "2026-11-24T10:35:05.472523+00:00",
+  "completed_at": "2026-12-01T12:37:58.895848+00:00",
   "passed": true
 }

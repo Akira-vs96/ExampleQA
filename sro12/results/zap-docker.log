@@ -1,0 +1,222 @@
+ Image sro12-upstream Building 
+ Image sro12-proxy-before Building 
+ Image sro12-proxy-after Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.46kB done
+#1 DONE 0.0s
+
+#2 [upstream internal] load build definition from Dockerfile
+#2 transferring dockerfile: 270B done
+#2 DONE 0.0s
+
+#3 [proxy-after internal] load metadata for docker.io/library/python:3.13-slim
+#3 DONE 1.4s
+
+#4 [proxy-after internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [proxy-before internal] load build context
+#5 transferring context: 42.39kB done
+#5 DONE 0.0s
+
+#6 [upstream 1/7] FROM docker.io/library/python:3.13-slim@sha256:7249d5587b78209a006dc4a3b5340678f84ea729239193aa559962cd8c1fce50
+#6 resolve docker.io/library/python:3.13-slim@sha256:7249d5587b78209a006dc4a3b5340678f84ea729239193aa559962cd8c1fce50 0.0s done
+#6 DONE 0.0s
+
+#7 [proxy-before 2/7] WORKDIR /app
+#7 CACHED
+
+#8 [proxy-before 3/7] COPY sro_proxy/requirements.txt /app/requirements.txt
+#8 CACHED
+
+#9 [upstream 4/7] RUN pip install --no-cache-dir -r requirements.txt
+#9 CACHED
+
+#10 [proxy-before 5/7] COPY sro_proxy /app/sro_proxy
+#10 DONE 0.0s
+
+#11 [upstream 6/7] COPY sro11 /app/sro11
+#11 DONE 0.0s
+
+#12 [proxy-before 7/7] COPY sro12 /app/sro12
+#12 DONE 0.0s
+
+#13 [proxy-after] exporting to image
+#13 exporting layers 0.1s done
+#13 exporting manifest sha256:c9af9cc6a472c683510a910eefce995cf56d00de8e1ed8187f6916f47766f3bb 0.0s done
+#13 exporting config sha256:837995e2ffcd22c083d3919712fbcac7d8366012e514f8321e4b8a9da8a8547d 0.0s done
+#13 exporting attestation manifest sha256:311ccbf2732a57baad142c800991323551b75b34e3df9b206d290a3c4e3dd1c9 0.0s done
+#13 exporting manifest list sha256:87e53aa2fb00438e6db33d099bd4be0d0d8d6e274efb282374b89e9688c9e747
+#13 exporting manifest list sha256:87e53aa2fb00438e6db33d099bd4be0d0d8d6e274efb282374b89e9688c9e747 0.0s done
+#13 naming to docker.io/library/sro12-proxy-after:latest 0.0s done
+#13 unpacking to docker.io/library/sro12-proxy-after:latest 0.1s done
+#13 DONE 0.3s
+
+#14 [proxy-before] exporting to image
+#14 exporting layers 0.1s done
+#14 exporting manifest sha256:43134797cf283b0df31153e06dad57b16b546cc663c3b23599e6e95c90972754 0.0s done
+#14 exporting config sha256:7e97cb752f1af3572f961656590e529818904c599ab1dea3a5142b60e3239e18 0.0s done
+#14 exporting attestation manifest sha256:bc59173a4c24cc4d53af93debb6e0e42fb1a099d5f091ad5b098e8e59291e797 0.0s done
+#14 exporting manifest list sha256:652f2305667bddd557cb3b0afd7f3f62c6011da959df02f7f06166bd366964db 0.0s done
+#14 naming to docker.io/library/sro12-proxy-before:latest done
+#14 unpacking to docker.io/library/sro12-proxy-before:latest 0.1s done
+#14 DONE 0.4s
+
+#15 [upstream] exporting to image
+#15 exporting layers 0.1s done
+#15 exporting manifest sha256:5d27ee1912be0423f8b680b6f34825816ccd9b97150bfb684f09ba7e1d74259c 0.0s done
+#15 exporting config sha256:e162b3c0ddd12929750dfff226d20a6b29ae13346d13debeb6b1708c20a4ac61 0.0s done
+#15 exporting attestation manifest sha256:274672be74ba323a4f83f565979747413e14b33eec070774915352007950638b 0.0s done
+#15 exporting manifest list sha256:d7af10199c8afca6f452a08b135c5faac87fcb277cd295a85d60a12e64822b3f 0.0s done
+#15 naming to docker.io/library/sro12-upstream:latest done
+#15 unpacking to docker.io/library/sro12-upstream:latest 0.1s done
+#15 DONE 0.3s
+
+#16 [proxy-after] resolving provenance for metadata file
+#16 DONE 0.0s
+
+#17 [upstream] resolving provenance for metadata file
+#17 DONE 0.0s
+
+#18 [proxy-before] resolving provenance for metadata file
+#18 DONE 0.0s
+ Image sro12-upstream Built 
+ Image sro12-proxy-after Built 
+ Image sro12-proxy-before Built 
+ Container sro12-upstream-1 Recreate 
+ Container sro12-upstream-1 Recreated 
+ Container sro12-proxy-before-1 Recreate 
+ Container sro12-proxy-after-1 Recreate 
+ Container sro12-proxy-before-1 Recreated 
+ Container sro12-proxy-after-1 Recreated 
+Attaching to proxy-after-1, proxy-before-1, upstream-1, zap-1
+ Container sro12-upstream-1 Starting 
+ Container sro12-upstream-1 Started 
+ Container sro12-proxy-after-1 Starting 
+ Container sro12-proxy-before-1 Starting 
+ Container sro12-proxy-after-1 Started 
+ Container sro12-zap-1 Starting 
+ Container sro12-zap-1 Started 
+upstream-1  | INFO:     Started server process [1]
+upstream-1  | INFO:     Waiting for application startup.
+upstream-1  | INFO:     Application startup complete.
+upstream-1  | INFO:     Uvicorn running on http://0.0.0.0:8091 (Press CTRL+C to quit)
+ Container sro12-proxy-before-1 Started 
+proxy-after-1  | INFO:     Started server process [1]
+proxy-after-1  | INFO:     Waiting for application startup.
+proxy-after-1  | INFO:     Application startup complete.
+proxy-after-1  | INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)
+proxy-before-1  | INFO:     Started server process [1]
+proxy-before-1  | INFO:     Waiting for application startup.
+proxy-before-1  | INFO:     Application startup complete.
+proxy-before-1  | INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)
+proxy-after-1   | INFO:     172.27.0.4:39348 - "GET / HTTP/1.1" 200 OK
+proxy-after-1   | INFO:     172.27.0.4:39376 - "GET /sitemap.xml HTTP/1.1" 404 Not Found
+proxy-after-1   | INFO:     172.27.0.4:39348 - "GET / HTTP/1.1" 200 OK
+proxy-after-1   | INFO:     172.27.0.4:39360 - "GET /robots.txt HTTP/1.1" 404 Not Found
+proxy-after-1   | INFO:     172.27.0.4:39348 - "GET /proxy/api/inspect HTTP/1.1" 403 Forbidden
+proxy-after-1   | INFO:     172.27.0.4:39376 - "GET /proxy/internal/secret HTTP/1.1" 403 Forbidden
+upstream-1      | INFO:     172.27.0.3:59172 - "GET /api/items HTTP/1.1" 200 OK
+proxy-after-1   | INFO:     172.27.0.4:39360 - "GET /proxy/api/items HTTP/1.1" 200 OK
+zap-1           | Using the Automation Framework
+zap-1           | Total of 9 URLs
+zap-1           | PASS: Vulnerable JS Library (Powered by Retire.js) [10003]
+zap-1           | PASS: In Page Banner Information Leak [10009]
+zap-1           | PASS: Cookie No HttpOnly Flag [10010]
+zap-1           | PASS: Cookie Without Secure Flag [10011]
+zap-1           | PASS: Re-examine Cache-control Directives [10015]
+zap-1           | PASS: Cross-Domain JavaScript Source File Inclusion [10017]
+zap-1           | PASS: Content-Type Header Missing [10019]
+zap-1           | PASS: Anti-clickjacking Header [10020]
+zap-1           | PASS: X-Content-Type-Options Header Missing [10021]
+zap-1           | PASS: Information Disclosure - Debug Error Messages [10023]
+zap-1           | PASS: Information Disclosure - Sensitive Information in URL [10024]
+zap-1           | PASS: Information Disclosure - Sensitive Information in HTTP Referrer Header [10025]
+zap-1           | PASS: HTTP Parameter Override [10026]
+zap-1           | PASS: Information Disclosure - Suspicious Comments [10027]
+zap-1           | PASS: Off-site Redirect [10028]
+zap-1           | PASS: Cookie Poisoning [10029]
+zap-1           | PASS: User Controllable Charset [10030]
+zap-1           | PASS: User Controllable HTML Element Attribute (Potential XSS) [10031]
+zap-1           | PASS: Viewstate [10032]
+zap-1           | PASS: Directory Browsing [10033]
+zap-1           | PASS: Heartbleed OpenSSL Vulnerability (Indicative) [10034]
+zap-1           | PASS: Strict-Transport-Security Header [10035]
+zap-1           | PASS: HTTP Server Response Header [10036]
+zap-1           | PASS: Server Leaks Information via "X-Powered-By" HTTP Response Header Field(s) [10037]
+zap-1           | PASS: Content Security Policy (CSP) Header Not Set [10038]
+zap-1           | PASS: X-Backend-Server Header Information Leak [10039]
+zap-1           | PASS: Secure Pages Include Mixed Content [10040]
+zap-1           | PASS: HTTP to HTTPS Insecure Transition in Form Post [10041]
+zap-1           | PASS: HTTPS to HTTP Insecure Transition in Form Post [10042]
+zap-1           | PASS: User Controllable JavaScript Event (XSS) [10043]
+zap-1           | PASS: Big Redirect Detected (Potential Sensitive Information Leak) [10044]
+zap-1           | PASS: Retrieved from Cache [10050]
+zap-1           | PASS: X-ChromeLogger-Data (XCOLD) Header Information Leak [10052]
+zap-1           | PASS: Cookie without SameSite Attribute [10054]
+zap-1           | PASS: CSP [10055]
+zap-1           | PASS: X-Debug-Token Information Leak [10056]
+zap-1           | PASS: Username Hash Found [10057]
+zap-1           | PASS: X-AspNet-Version Response Header [10061]
+zap-1           | PASS: PII Disclosure [10062]
+zap-1           | PASS: Permissions Policy Header Not Set [10063]
+zap-1           | PASS: Timestamp Disclosure [10096]
+zap-1           | PASS: Hash Disclosure [10097]
+zap-1           | PASS: Cross-Domain Misconfiguration [10098]
+zap-1           | PASS: Source Code Disclosure [10099]
+zap-1           | PASS: Weak Authentication Method [10105]
+zap-1           | PASS: Reverse Tabnabbing [10108]
+zap-1           | PASS: Modern Web Application [10109]
+zap-1           | PASS: Dangerous JS Functions [10110]
+zap-1           | PASS: Authentication Request Identified [10111]
+zap-1           | PASS: Session Management Response Identified [10112]
+zap-1           | PASS: Verification Request Identified [10113]
+zap-1           | PASS: Script Served From Malicious Domain (polyfill) [10115]
+zap-1           | PASS: ZAP is Out of Date [10116]
+zap-1           | PASS: Absence of Anti-CSRF Tokens [10202]
+zap-1           | PASS: Private IP Disclosure [2]
+zap-1           | PASS: Server Side Technology Version with Known Vulnerabilities [20020]
+zap-1           | PASS: Session ID in URL Rewrite [3]
+zap-1           | PASS: Script Passive Scan Rules [50001]
+zap-1           | PASS: Stats Passive Scan Rule [50003]
+zap-1           | PASS: Insecure JSF ViewState [90001]
+zap-1           | PASS: Java Serialization Object [90002]
+zap-1           | PASS: Sub Resource Integrity Attribute Missing [90003]
+zap-1           | PASS: Insufficient Site Isolation Against Spectre Vulnerability [90004]
+zap-1           | PASS: Charset Mismatch [90011]
+zap-1           | PASS: Application Error Disclosure [90022]
+zap-1           | PASS: WSDL File Detection [90030]
+zap-1           | PASS: Loosely Scoped Cookie [90033]
+zap-1           | WARN-NEW: Non-Storable Content [10049] x 5 
+zap-1           | 	http://proxy-after:8080/proxy/api/inspect (403 Forbidden)
+zap-1           | 	http://proxy-after:8080/proxy/api/items (200 OK)
+zap-1           | 	http://proxy-after:8080/proxy/internal/secret (403 Forbidden)
+zap-1           | 	http://proxy-after:8080/robots.txt (404 Not Found)
+zap-1           | 	http://proxy-after:8080/sitemap.xml (404 Not Found)
+zap-1           | FAIL-NEW: 0	FAIL-INPROG: 0	WARN-NEW: 1	WARN-INPROG: 0	INFO: 0	IGNORE: 0	PASS: 67
+[Kzap-1 exited with code 0
+ Compose Stopping Aborting on container exit...
+ Container sro12-proxy-before-1 Stopping 
+ Container sro12-zap-1 Stopping 
+ Container sro12-zap-1 Stopped 
+ Container sro12-proxy-after-1 Stopping 
+proxy-before-1  | INFO:     Shutting down
+proxy-after-1   | INFO:     Shutting down
+proxy-before-1  | INFO:     Waiting for application shutdown.
+proxy-before-1  | INFO:     Application shutdown complete.
+proxy-before-1  | INFO:     Finished server process [1]
+proxy-after-1   | INFO:     Waiting for application shutdown.
+proxy-after-1   | INFO:     Application shutdown complete.
+proxy-after-1   | INFO:     Finished server process [1]
+ Container sro12-proxy-before-1 Stopped 
+[Kproxy-before-1 exited with code 0
+ Container sro12-proxy-after-1 Stopped 
+ Container sro12-upstream-1 Stopping 
+[Kproxy-after-1 exited with code 0
+upstream-1      | INFO:     Shutting down
+upstream-1      | INFO:     Waiting for application shutdown.
+upstream-1      | INFO:     Application shutdown complete.
+upstream-1      | INFO:     Finished server process [1]
+ Container sro12-upstream-1 Stopped 
+[Kupstream-1 exited with code 0

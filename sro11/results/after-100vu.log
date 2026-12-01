@@ -1,0 +1,24 @@
+$ /home/akira/IdeaProjects/ExampleQA/.venv/bin/python -m locust -f /home/akira/IdeaProjects/ExampleQA/sro11/locustfile.py --headless --host http://127.0.0.1:47279 --users 100 --spawn-rate 100 --run-time 6s --csv /home/akira/IdeaProjects/ExampleQA/sro11/results/after-100vu --only-summary --exit-code-on-error 1
+[2026-11-25 10:27:16,087] Akira/INFO/locust.main: Starting Locust 2.47.0
+[2026-11-25 10:27:16,088] Akira/INFO/locust.main: Run time limit set to 6 seconds
+[2026-11-25 10:27:16,088] Akira/INFO/locust.runners: Ramping to 100 users at a rate of 100.00 per second
+[2026-11-25 10:27:16,096] Akira/INFO/locust.runners: All users spawned: {"ProxyUser": 100} (100 total users)
+[2026-11-25 10:27:21,949] Akira/INFO/locust.main: --run-time limit reached, shutting down
+[2026-11-25 10:27:21,976] Akira/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      proxy catalogue                                                                 1323     0(0.00%) |    295      49    1607    230 |  224.95        0.00
+GET      proxy header inspection                                                          414     0(0.00%) |    290      50    1219    210 |   70.39        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      1737     0(0.00%) |    294      49    1607    230 |  295.34        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      proxy catalogue                                                                       230    320    380    420    570    710    870   1000   1600   1600   1600   1323
+GET      proxy header inspection                                                               210    300    380    430    630    770    900   1100   1200   1200   1200    414
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                            230    310    380    420    580    720    880   1100   1600   1600   1600   1737
+
+
+Exit code: 0

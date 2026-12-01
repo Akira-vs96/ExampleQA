@@ -287,5 +287,5 @@ collected 14 items
 lab8/tests/test_order_service.py ...........                             [ 78%]
 lab8/tests/test_refund_service.py ...                                    [100%]
 
-============================== 14 passed in 0.02s ==============================
+============================== 14 passed in 0.03s ==============================
 QUALITY GATE: PASSED

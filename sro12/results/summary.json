@@ -1,0 +1,103 @@
+{
+  "recorded_at": "2026-11-25T04:24:45.863122+00:00",
+  "scope": "synthetic services bound to 127.0.0.1; no external hosts or real credentials",
+  "scanner": "local HTTP security checks; active external scanning not run",
+  "variants": {
+    "before": {
+      "variant": "before",
+      "internal_status": 200,
+      "internal_secret_exposed": true,
+      "arbitrary_target_status": 200,
+      "authorization_forwarded_in_before_probe": "Bearer sro-training-only",
+      "cookie_forwarded_in_before_probe": "session=sro-training-only",
+      "spoofed_xff_seen_in_before_probe": "203.0.113.77",
+      "fixed_probe_status": 200,
+      "authorization_seen_in_fixed_probe": "Bearer sro-training-only",
+      "cookie_seen_in_fixed_probe": "session=sro-training-only",
+      "xff_seen_in_fixed_probe": "203.0.113.77",
+      "security_headers_present": []
+    },
+    "after": {
+      "variant": "after",
+      "internal_status": 403,
+      "internal_secret_exposed": false,
+      "arbitrary_target_status": 400,
+      "authorization_forwarded_in_before_probe": null,
+      "cookie_forwarded_in_before_probe": null,
+      "spoofed_xff_seen_in_before_probe": null,
+      "fixed_probe_status": 200,
+      "authorization_seen_in_fixed_probe": null,
+      "cookie_seen_in_fixed_probe": null,
+      "xff_seen_in_fixed_probe": "127.0.0.1",
+      "security_headers_present": [
+        "x-content-type-options",
+        "x-frame-options",
+        "referrer-policy",
+        "content-security-policy",
+        "permissions-policy",
+        "cross-origin-embedder-policy",
+        "cross-origin-opener-policy",
+        "cross-origin-resource-policy",
+        "cache-control"
+      ]
+    }
+  },
+  "checks": [
+    {
+      "id": "SEC-01",
+      "name": "\u0414\u043e\u0441\u0442\u0443\u043f \u043a \u0432\u043d\u0443\u0442\u0440\u0435\u043d\u043d\u0435\u043c\u0443 endpoint \u0431\u043b\u043e\u043a\u0438\u0440\u0443\u0435\u0442\u0441\u044f",
+      "before": "VULNERABLE",
+      "after": "FIXED",
+      "pass": true
+    },
+    {
+      "id": "SEC-02",
+      "name": "\u041a\u043b\u0438\u0435\u043d\u0442 \u043d\u0435 \u043c\u043e\u0436\u0435\u0442 \u0432\u044b\u0431\u0440\u0430\u0442\u044c upstream destination",
+      "before": "VULNERABLE",
+      "after": "FIXED",
+      "pass": true
+    },
+    {
+      "id": "SEC-03",
+      "name": "Authorization \u0438 Cookie \u043d\u0435 \u043f\u0435\u0440\u0435\u0434\u0430\u044e\u0442\u0441\u044f upstream",
+      "before": "VULNERABLE",
+      "after": "FIXED",
+      "pass": true
+    },
+    {
+      "id": "SEC-04",
+      "name": "X-Forwarded-For \u043d\u0430\u0437\u043d\u0430\u0447\u0430\u0435\u0442 proxy",
+      "before": "VULNERABLE",
+      "after": "FIXED",
+      "pass": true
+    },
+    {
+      "id": "SEC-05",
+      "name": "\u0417\u0430\u0449\u0438\u0442\u043d\u044b\u0435 HTTP headers \u0443\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u044b",
+      "before": "0/9 present",
+      "after": "9/9 present",
+      "pass": true
+    }
+  ],
+  "passed": 5,
+  "failed": 0,
+  "zap_baseline": {
+    "scanner": "OWASP ZAP Baseline (passive scan)",
+    "target": "http://proxy-after:8080",
+    "scope": "Docker Compose network; only local proxy-after and synthetic upstream",
+    "pass_rules": 67,
+    "fail_new": 0,
+    "warn_new": 1,
+    "alert_records": 1,
+    "alert_instances": 5,
+    "alerts": [
+      {
+        "risk": "Informational (Medium)",
+        "name": "Non-Storable Content",
+        "count": 5
+      }
+    ],
+    "json_report": "zap-after.json",
+    "console_log": "zap-docker.log"
+  }
+}

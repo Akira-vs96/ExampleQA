@@ -1,0 +1,19 @@
+{
+  "scanner": "OWASP ZAP Baseline (passive scan)",
+  "target": "http://proxy-after:8080",
+  "scope": "Docker Compose network; only local proxy-after and synthetic upstream",
+  "pass_rules": 67,
+  "fail_new": 0,
+  "warn_new": 1,
+  "alert_records": 1,
+  "alert_instances": 5,
+  "alerts": [
+    {
+      "risk": "Informational (Medium)",
+      "name": "Non-Storable Content",
+      "count": 5
+    }
+  ],
+  "json_report": "zap-after.json",
+  "console_log": "zap-docker.log"
+}

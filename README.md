@@ -50,6 +50,26 @@ npm run test:sro10
 [СРО9](sro9/README.md) — REST API, Postman, алты міндетті тест-кейс және екі
 интеграциялық сценарий. Ортақ есеп механизмі: [SRO_TESTS.md](scripts/SRO_TESTS.md).
 
+[СРО 11](sro11/README.md) — локальный reverse proxy, нагрузка 10/50/100/200 VU,
+ошибочная и исправленная версии, Locust результаты и k6/JMeter планы.
+[СРО 12](sro12/README.md) — security-проверки того же proxy на SSRF, утечку
+заголовков и подмену IP; есть исправленная конфигурация, Docker Compose и ZAP plan.
+`npm run report:sro11` и `npm run report:sro12` обновляют фактические результаты,
+Markdown и Word-отчеты в `word_reports/`.
+
+- [Word-отчет СРО 11](<word_reports/Абинсериков Нурасыл АЖ-41 QA СРО-11.docx>)
+- [Word-отчет СРО 12](<word_reports/Абинсериков Нурасыл АЖ-41 QA СРО-12.docx>)
+- [Транскрипт запуска до/после](sro11/results/demo-transcript.md)
+- [Скриншот СРО 11](sro11/results/screenshots/sro11-report.png) · [скриншот СРО 12](sro12/results/screenshots/sro12-report.png)
+- [Отдельный Word-файл с изображениями двух СРО](<word_reports/Скриншоты СРО-11 и СРО-12.docx>)
+
+```bash
+npm run report:sro11
+npm run report:sro12
+npm run sro11       # локальный proxy after на 127.0.0.1:8080
+npm run sro11:before
+```
+
 [СРО10](sro10/README.md) — QA Shop веб-қосымшасын функционалдық және интерфейстік
 тестілеу: 20 тест-кейс, Playwright/pytest арқылы 30 тексеріс және екі ашық Bug Report.
 `npm run report:sro10` нақты тексерістерді орындап, Word есебін де жаңартады.

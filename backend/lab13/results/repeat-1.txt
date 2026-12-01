@@ -13,4 +13,4 @@ backend/lab13/tests/test_regression.py::test_health_smoke
     _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================== 10 passed, 1 warning in 0.36s =========================
+======================== 10 passed, 1 warning in 0.41s =========================

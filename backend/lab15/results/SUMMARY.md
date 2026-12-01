@@ -1,6 +1,6 @@
 # QA Shop нақты тексеру нәтижелері
 
-Жаңартылғаны UTC: 2026-11-24T10:37:28.369475+00:00
+Жаңартылғаны UTC: 2026-12-01T12:37:58.930184+00:00
 
 Localhost оқу демонстрациясы: **NO GO**.
 Production: **NO GO**; rate limiting, deployment hardening, кеңейтілген security және endurance қажет.
@@ -71,19 +71,16 @@ Third-party finding жергілікті corrected pytest нәтижесіне �
 
 | Stage | Exit | Seconds |
 |---|---:|---:|
-| build | 0 | 0.33 |
-| analysis | 0 | 0.06 |
-| tests | 0 | 40.24 |
+| build | 0 | 0.36 |
+| analysis | 0 | 0.08 |
+| tests | 0 | 37.47 |
 | cases | 0 | 0.03 |
 | debugger | 0 | 0.05 |
-| before-after | 0 | 3.04 |
-| pipeline-demo | 0 | 1.49 |
-| stability | 0 | 2.19 |
-| security-demo | 0 | 0.08 |
-| lab8 | 0 | 2.74 |
-| browser | 0 | 18.52 |
-| load | 0 | 52.66 |
-| zap | 0 | 21.27 |
+| before-after | 0 | 3.45 |
+| pipeline-demo | 0 | 1.68 |
+| stability | 0 | 2.55 |
+| security-demo | 0 | 0.09 |
+| lab8 | 0 | 2.87 |
 
 ## Қабылдау шектері
 

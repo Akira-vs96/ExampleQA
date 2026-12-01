@@ -12,14 +12,14 @@ _______________________________ test_final_price _______________________________
 sro7/examples/contract_probe.py:17: in test_final_price
     assert program.final_price(1000, 20) == 800
 E   assert -19000 == 800
-E    +  where -19000 = <function final_price at 0x7ff5adbfafc0>(1000, 20)
-E    +    where <function final_price at 0x7ff5adbfafc0> = program.final_price
+E    +  where -19000 = <function final_price at 0x7fe419ca6de0>(1000, 20)
+E    +    where <function final_price at 0x7fe419ca6de0> = program.final_price
 _________________________________ test_maximum _________________________________
 sro7/examples/contract_probe.py:21: in test_maximum
     assert program.maximum([-8, -3, -5]) == -3
 E   assert 0 == -3
-E    +  where 0 = <function maximum at 0x7ff5adbfb4c0>([-8, -3, -5])
-E    +    where <function maximum at 0x7ff5adbfb4c0> = program.maximum
+E    +  where 0 = <function maximum at 0x7fe419ca72e0>([-8, -3, -5])
+E    +    where <function maximum at 0x7fe419ca72e0> = program.maximum
 ______________________________ test_average_empty ______________________________
 sro7/examples/contract_probe.py:26: in test_average_empty
     program.average([])

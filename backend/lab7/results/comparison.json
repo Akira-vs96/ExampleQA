@@ -1,5 +1,5 @@
 {
-  "captured_at": "2026-11-24T10:33:23.473583+00:00",
+  "captured_at": "2026-12-01T12:37:48.243987+00:00",
   "before": "ZeroDivisionError: division by zero",
   "after": 0,
   "passed": true,
